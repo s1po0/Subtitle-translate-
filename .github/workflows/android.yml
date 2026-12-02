@@ -37,7 +37,11 @@ jobs:
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/rizhnus-signing.p12
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: ./gradlew assembleRelease
+        run: |
+          ./gradlew assembleRelease > "$RUNNER_TEMP/release-build.log" 2>&1 || {
+            grep -iE 'error:|failed|what went wrong|could not|exception|not found|unable to' "$RUNNER_TEMP/release-build.log" | tail -n 12 | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          }
       - name: Verify APK signature
         run: |
           APK=android/app/build/outputs/apk/release/app-release.apk
