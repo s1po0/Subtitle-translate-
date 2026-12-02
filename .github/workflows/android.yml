@@ -132,5 +132,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp apk/app-release.apk Rizhnus-3.3.apk
-          gh release create "apk-${{ github.run_id }}" Rizhnus-3.3.apk --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Rizhnus 3.3 APK" --notes "Signed Android APK. Adds approximate Latin name transliteration in Arabic-to-Sorani output; spelling requires review and ordinary English words may remain. This is not guaranteed Badini; review all output. Video transcription remains experimental. Android emulator tests may be skipped for an explicitly marked release; see the workflow run for test results." --latest=false
+          cp apk/app-release.apk Rizhnus-3.4.apk
+          gh release create "apk-${{ github.run_id }}" Rizhnus-3.4.apk --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Rizhnus 3.4 APK" --notes "Signed Android APK. Adds approximate transliteration of remaining Latin text in Sorani output. This is not translation, spelling requires review, and protected content and URLs remain unchanged. This is not guaranteed Badini; review all output. Video transcription remains experimental. Android emulator tests may be skipped for an explicitly marked release; see the workflow run for test results." --latest=false

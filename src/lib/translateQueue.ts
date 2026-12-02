@@ -38,7 +38,7 @@ export async function translateQueue(files:SessionFile[],options:QueueOptions):P
    else groups.push(make([i]));
   }
   const unpack=(item:Item,output:string):string[]=>{
-   const rendered=options.target==='ku'?kurmanjiHtml(output,item.html):((options.arabicNames!==false&&(source==='ar'||source==='auto'))?transliterateNames(output,item.html):output);
+   const rendered=options.target==='ku'?kurmanjiHtml(output,item.html):(options.arabicNames!==false?transliterateNames(output):output);
    const text=restore(rendered,item.tokens);
    if(!item.boundary)return [text];
    const split=text.split(item.boundary);

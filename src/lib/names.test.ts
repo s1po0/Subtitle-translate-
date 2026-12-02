@@ -1,18 +1,14 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { nameToKurdish, transliterateNames } from './names';
-describe('conservative names',()=>{
- it('writes capitalized Latin names approximately, with Kurdish context',()=>{
+describe('remaining Latin text',()=>{
+ it('converts words, lowercase, uppercase and accented letters approximately',()=>{
   expect(nameToKurdish('Tariq')).toBe('تاریق');
-  expect(transliterateNames('سڵاو Tariq!', 'مرحبا طارق')).toBe('سڵاو تاریق!');
+  expect(transliterateNames('حەبی Taiyin Prodigy Pill and NASA')).toBe('حەبی تایین پرۆدیگی پیل اند ناسا');
+  expect(transliterateNames('café')).toBe('کافە');
  });
- it('leaves protected placeholders, tags, URLs, acronyms and source Latin intact',()=>{
-  const input='مرحبا John <span class="notranslate">ZXQ0QXZ</span>';
-  const output='<span class="notranslate">ZXQ0QXZ</span> سڵاو John NASA https://example.com <i>Tariq</i>';
-  expect(transliterateNames(output,input)).toBe('<span class="notranslate">ZXQ0QXZ</span> سڵاو John NASA https://example.com <i>تاریق</i>');
- });
- it('leaves non Arabic source and entirely Latin translations untouched',()=>{
-  expect(transliterateNames('سڵاو Tariq','Hello Tariq')).toBe('سڵاو Tariq');
-  expect(transliterateNames('Hello Tariq','مرحبا طارق')).toBe('Hello Tariq');
+ it('preserves placeholders, markup, URLs and email',()=>{
+  expect(transliterateNames('<span class="notranslate">ZXQ0QXZ</span> <i>Tariq</i> https://example.com a@example.com')).toBe('<span class="notranslate">ZXQ0QXZ</span> <i>تاریق</i> https://example.com a@example.com');
+  expect(transliterateNames('ZXQ0QXZ')).toBe('ZXQ0QXZ');
  });
 });
